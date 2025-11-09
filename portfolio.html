@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Joy Jeruto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <style>
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .portfolio-overlay p {
+            color: #fff;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .portfolio-category {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-image {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Joy Jeruto</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="fade-in">Portfolio Gallery</h1>
+        
+        <div class="portfolio-grid fade-in">
+            <!-- Portfolio Item 1 -->
+            <div class="portfolio-item" data-type="image">
+                <img src="https://via.placeholder.com/400x300" alt="Web Design Project" class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3>Modern Web Design</h3>
+                    <p>A clean and minimalist approach to web design</p>
+                    <span class="portfolio-category">Web Design</span>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 2 -->
+            <div class="portfolio-item" data-type="video">
+                <img src="https://via.placeholder.com/400x300" alt="Mobile App Demo" class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3>Mobile App Demo</h3>
+                    <p>User interface walkthrough</p>
+                    <span class="portfolio-category">UI/UX</span>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 3 -->
+            <div class="portfolio-item" data-type="image">
+                <img src="https://via.placeholder.com/400x300" alt="E-commerce Design" class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3>E-commerce Design</h3>
+                    <p>Online shopping experience redesign</p>
+                    <span class="portfolio-category">E-commerce</span>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 4 -->
+            <div class="portfolio-item" data-type="video">
+                <img src="https://via.placeholder.com/400x300" alt="Code Tutorial" class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3>Code Tutorial</h3>
+                    <p>JavaScript best practices</p>
+                    <span class="portfolio-category">Education</span>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 5 -->
+            <div class="portfolio-item" data-type="image">
+                <img src="https://via.placeholder.com/400x300" alt="Dashboard Design" class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3>Analytics Dashboard</h3>
+                    <p>Data visualization interface</p>
+                    <span class="portfolio-category">UI Design</span>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 6 -->
+            <div class="portfolio-item" data-type="image">
+                <img src="https://via.placeholder.com/400x300" alt="Mobile Design" class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3>Mobile App Design</h3>
+                    <p>Fitness tracking application</p>
+                    <span class="portfolio-category">Mobile</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal" id="portfolioModal">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="mailto:joy.jeruto@example.com">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+        <p>&copy; 2025 Joy Jeruto. All rights reserved.</p>
+    </footer>
+
+    <a href="#" class="scroll-top" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        // Portfolio Modal Functionality
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const modal = document.getElementById('portfolioModal');
+        const modalBody = modal.querySelector('.modal-body');
+        const modalClose = modal.querySelector('.modal-close');
+
+        portfolioItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const type = item.dataset.type;
+                const image = item.querySelector('.portfolio-image').src;
+                const title = item.querySelector('h3').textContent;
+                const description = item.querySelector('p').textContent;
+
+                if (type === 'image') {
+                    modalBody.innerHTML = `
+                        <img src="${image}" alt="${title}" class="modal-image">
+                        <h3>${title}</h3>
+                        <p>${description}</p>
+                    `;
+                } else if (type === 'video') {
+                    // Replace with actual YouTube embed URL
+                    const videoUrl = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+                    modalBody.innerHTML = `
+                        <iframe class="modal-video" src="${videoUrl}" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen></iframe>
+                        <h3>${title}</h3>
+                        <p>${description}</p>
+                    `;
+                }
+
+                modal.classList.add('active');
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+            modalBody.innerHTML = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                modalBody.innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>
